@@ -1,0 +1,46 @@
+# ============================================================
+# Dataset Configuration — Modi Lipi AI Converter
+# ============================================================
+# This file configures dataset paths and experimental splits.
+# Modify values when setting up actual training data.
+# ============================================================
+
+dataset:
+  name: "Modi-Lipi-Characters"
+  description: "Modi script character dataset for recognition experiments"
+
+  # Paths (relative to project root /data/)
+  image_directory: "data/raw/images"
+  annotation_file: "data/raw/annotations.csv"
+
+  # Character classes
+  num_vowels: 12
+  num_consonants: 36
+  num_digits: 10
+  total_classes: 58  # vowels + consonants + digits
+
+  # Experimental split ratios
+  splits:
+    train: 0.80
+    validation: 0.10
+    test: 0.10
+
+  # IMPORTANT: Test set must remain unseen during training.
+  # Do not use test data for any hyperparameter tuning.
+
+  # Image properties
+  image:
+    target_height: 64
+    target_width: 64
+    channels: 1  # grayscale
+    normalize: true
+
+  # Augmentation (applied only to training set)
+  augmentation:
+    enabled: false
+    rotation_range: 15
+    width_shift: 0.1
+    height_shift: 0.1
+    shear_range: 0.1
+    zoom_range: 0.1
+    horizontal_flip: false

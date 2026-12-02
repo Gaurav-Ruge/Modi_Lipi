@@ -1,0 +1,52 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Uploads and generated files
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Model weights (large binary files)
+backend/models/*
+!backend/models/.gitkeep
+
+# Data (may contain large datasets)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/sample/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Coverage / test artifacts
+htmlcov/
+.coverage
+.pytest_cache/
+
+# Build output
+frontend/dist/

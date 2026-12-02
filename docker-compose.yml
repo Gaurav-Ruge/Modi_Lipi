@@ -1,0 +1,36 @@
+version: "3.8"
+
+# ============================================================
+# Modi Lipi AI Converter — Docker Compose (Future Use)
+# ============================================================
+# This file is prepared for future containerized deployment.
+# For the MVP, run the backend and frontend directly.
+# ============================================================
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - ./data:/data
+    environment:
+      - DEBUG=true
+      - ACTIVE_MODEL=demo
+      - CORS_ORIGINS=http://localhost:5173
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    restart: unless-stopped

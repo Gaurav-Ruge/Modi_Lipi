@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ink-950 text-gray-100 font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    @apply bg-modi-500/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-ink-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ink-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ink-500;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-ink-900/60 backdrop-blur-md border border-ink-700/40 rounded-2xl;
+  }
+  .card-hover {
+    @apply card transition-all duration-300 hover:border-modi-500/30 hover:shadow-glow;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl
+           bg-gradient-to-r from-modi-500 to-modi-600
+           text-white font-semibold text-sm
+           shadow-lg shadow-modi-500/20
+           hover:from-modi-400 hover:to-modi-500 hover:shadow-glow
+           active:scale-[0.98]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none
+           transition-all duration-200;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl
+           bg-ink-800 border border-ink-600/50
+           text-gray-300 font-medium text-sm
+           hover:bg-ink-700 hover:border-ink-500/50 hover:text-white
+           active:scale-[0.98]
+           transition-all duration-200;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-demo {
+    @apply badge bg-amber-500/15 text-amber-400 border border-amber-500/25;
+  }
+  .badge-real {
+    @apply badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/25;
+  }
+  .badge-research {
+    @apply badge bg-indigo-500/15 text-indigo-300 border border-indigo-500/25;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl bg-ink-800 border border-ink-600/50
+           text-gray-100 placeholder:text-ink-400
+           focus:outline-none focus:border-modi-500/50 focus:ring-1 focus:ring-modi-500/30
+           transition-all duration-200;
+  }
+  .section-title {
+    @apply text-lg font-display font-semibold text-gray-100;
+  }
+  .section-subtitle {
+    @apply text-sm text-ink-400;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-modi-400 via-parchment-400 to-modi-300 bg-clip-text text-transparent;
+  }
+  .border-gradient {
+    border-image: linear-gradient(135deg, theme('colors.modi.500'), theme('colors.parchment.500')) 1;
+  }
+}

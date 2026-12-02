@@ -1,0 +1,13 @@
+{
+  "name": "modi-lipi-converter-root",
+  "version": "1.0.0",
+  "description": "Modi Lipi AI Converter - Full Stack Runner",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix frontend",
+    "start": "npm run dev --prefix frontend",
+    "build": "npm run build --prefix frontend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "cd backend && .\\venv\\Scripts\\python.exe -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000"
+  }
+}
